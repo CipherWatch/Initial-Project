@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gestão Financeira - Controle </title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📅 Gestão Financeira Controle </h1>
+            <p>Controle seu salário, dívidas e saiba exatamente quando cada movimentação foi registrada</p>
+        </div>
+
+        <!-- Cards de resumo dinâmico -->
+        <div class="cards-top">
+            <div class="card saldo">
+                <h3>💵 TOTAL RENDAS</h3>
+                <div class="valor" id="totalRendaDisplay">R$ 0,00</div>
+            </div>
+            <div class="card dividas">
+                <h3>⚠️ TOTAL DÍVIDAS</h3>
+                <div class="valor" id="totalDividasDisplay">R$ 0,00</div>
+            </div>
+            <div class="card disponivel">
+                <h3>✨ SALDO DISPONÍVEL</h3>
+                <div class="valor" id="saldoDisponivelDisplay">R$ 0,00</div>
+            </div>
+        </div>
+
+        <!-- Área principal -->
+        <div class="dashboard">
+            <!-- Coluna RENDAS -->
+            <div class="coluna">
+                <h2>📌 Rendas & Salários</h2>
+                <div class="form-group">
+                    <label>Descrição *</label>
+                    <input type="text" id="rendaDesc" placeholder="Ex: Salário, Freela, Aluguel" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="rendaValor" placeholder="0,00" step="0.01">
+                </div>
+                <div class="linha-dupla">
+                    <div class="form-group">
+                        <label>📅 Data</label>
+                        <input type="date" id="rendaData">
+                    </div>
+                    <div class="form-group">
+                        <label>⏰ Hora</label>
+                        <input type="time" id="rendaHora">
+                    </div>
+                </div>
+                <button id="btnAddRenda">➕ Adicionar Renda</button>
+
+                <div class="filtro-area">
+                    <span>🔽 Ordenar:</span>
+                    <select id="ordemRendas">
+                        <option value="recente">Mais recente primeiro</option>
+                        <option value="antigo">Mais antigo primeiro</option>
+                        <option value="maiorValor">Maior valor</option>
+                    </select>
+                </div>
+
+                <div class="lista-registros" id="listaRendas">
+                    <div style="text-align: center; color: #6c7e8f; padding: 20px;">Carregando rendas...</div>
+                </div>
+                <div class="total-pequeno" id="totalRendasMini">Total de Rendas: R$ 0,00</div>
+            </div>
+
+            <!-- Coluna DÍVIDAS -->
+            <div class="coluna dividas-area">
+                <h2>📉 Dívidas / Contas</h2>
+                <div class="form-group">
+                    <label>Descrição *</label>
+                    <input type="text" id="dividaDesc" placeholder="Ex: Cartão, Empréstimo, Fatura" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Valor (R$)</label>
+                    <input type="number" id="dividaValor" placeholder="0,00" step="0.01">
+                </div>
+                <div class="linha-dupla">
+                    <div class="form-group">
+                        <label>📅 Data</label>
+                        <input type="date" id="dividaData">
+                    </div>
+                    <div class="form-group">
+                        <label>⏰ Hora</label>
+                        <input type="time" id="dividaHora">
+                    </div>
+                </div>
+                <button id="btnAddDivida">➕ Adicionar Dívida</button>
+
+                <div class="filtro-area">
+                    <span>🔽 Ordenar:</span>
+                    <select id="ordemDividas">
+                        <option value="recente">Mais recente primeiro</option>
+                        <option value="antigo">Mais antigo primeiro</option>
+                        <option value="maiorValor">Maior valor</option>
+                    </select>
+                </div>
+
+                <div class="lista-registros" id="listaDividas">
+                    <div style="text-align: center; color: #6c7e8f; padding: 20px;">Carregando dívidas...</div>
+                </div>
+                <div class="total-pequeno" id="totalDividasMini">Total de Dívidas: R$ 0,00</div>
+                <div class="destaque" id="alertaFinanceiro">
+                    💡 Dica: mantenha seu saldo livre positivo.
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 16px; margin-top: 10px;">
+            <button id="btnResetAll" class="btn-danger" style="width: auto; padding: 10px 28px;">🗑️ Resetar Todos os Dados</button>
+        </div>
+        <div class="footer">
+            ✅ Dados salvos automaticamente no navegador. Cada registro tem data e hora personalizáveis.
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/utils.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
